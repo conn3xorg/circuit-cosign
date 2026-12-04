@@ -14,7 +14,7 @@ The second plan says `No changes.`
 Want to see it work? `check.sh` makes a key pair on the host, signs a file, verifies it, then changes the file and checks the old signature is refused. It uses an empty signing config, so nothing goes to Sigstore's public services:
 
 ```sh
-podman exec -i circuit-cosign sh -s 3.1.4 < check.sh
+podman exec -i circuit-cosign sh -s 3.1.6 < check.sh
 ```
 
 The argument is the version it expects `cosign version` to report. Leave it out to skip that part.

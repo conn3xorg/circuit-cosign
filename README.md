@@ -37,14 +37,14 @@ To try it on a throwaway container first, see [examples/local](examples/local).
 
 ## Which version, and why
 
-The default is 3.1.4, the latest release when this was written. GitHub marks the release immutable, and its `cosign_checksums.txt` passed `cosign verify-blob` against the identity Sigstore signs its releases with when it was pinned.
+The default is 3.1.6, the latest release when this was written. It fixes four advisories published on 3 December 2026 in how cosign checks attestations and its on-disk OCI layout ([GHSA-8984-84r5-8mvx](https://github.com/sigstore/cosign/security/advisories/GHSA-8984-84r5-8mvx), [GHSA-m887-h3mp-ww97](https://github.com/sigstore/cosign/security/advisories/GHSA-m887-h3mp-ww97), [GHSA-vv3j-mww7-7h5p](https://github.com/sigstore/cosign/security/advisories/GHSA-vv3j-mww7-7h5p), [GHSA-2x42-5f92-cm4x](https://github.com/sigstore/cosign/security/advisories/GHSA-2x42-5f92-cm4x)), so if you pinned 3.1.5 or older, move up. GitHub marks the release immutable, and its `cosign_checksums.txt` passed `cosign verify-blob` against the identity Sigstore signs its releases with when it was pinned.
 
 The circuit downloads the binary from the GitHub release and checks it against `checksums`, rather than using the `.deb` or `.rpm` beside it. One binary per architecture runs on every distribution here, and a version and checksum fixed in your configuration can't change under you.
 
 To move to a newer release, verify its checksums and pass both:
 
 ```sh
-v=3.1.4
+v=3.1.6
 curl -sSfLO "https://github.com/sigstore/cosign/releases/download/v$v/cosign_checksums.txt"
 curl -sSfLO "https://github.com/sigstore/cosign/releases/download/v$v/cosign_checksums.txt.sigstore.json"
 cosign verify-blob cosign_checksums.txt --bundle cosign_checksums.txt.sigstore.json \
@@ -54,10 +54,10 @@ grep -E ' cosign-linux-(amd64|arm64)$' cosign_checksums.txt
 ```
 
 ```hcl
-cosign_version = "3.1.4"
+cosign_version = "3.1.6"
 checksums = {
-  amd64 = "424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa"
-  arm64 = "ade83b7aac62e131cacfe96d958948b2150cc9efec46a570a2649b8e27dedad2"
+  amd64 = "318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"
+  arm64 = "bbb2ebc765f483cf9fac42da8763dddc2b55b350ee12ea0c44a520a6d6d52334"
 }
 ```
 
@@ -99,8 +99,8 @@ Before the circuit runs, the `conn3x_host` data source reads each host's archite
 | `ssh_private_key_file` | string | `null` | Path to a private key. When null, Conn3x uses the SSH agent. |
 | `ssh_known_hosts_file` | string | `null` | known_hosts file to check host keys against. When null, `~/.ssh/known_hosts`. Not used for a host object with `host_key`. |
 | `ssh_become` | bool | `false` | Run commands as root through sudo. Set it when `ssh_user` isn't root. |
-| `cosign_version` | string | `"3.1.4"` | cosign release to install. See [Which version, and why](#which-version-and-why). |
-| `checksums` | map(string) | SHA-256s of 3.1.4 | SHA-256 of the release binary, by `amd64` and `arm64`. Change it with `cosign_version`. |
+| `cosign_version` | string | `"3.1.6"` | cosign release to install. See [Which version, and why](#which-version-and-why). |
+| `checksums` | map(string) | SHA-256s of 3.1.6 | SHA-256 of the release binary, by `amd64` and `arm64`. Change it with `cosign_version`. |
 
 ## Outputs
 
@@ -115,7 +115,7 @@ Requires Conn3x v0.7.1 or later. Hosts need to reach GitHub for the release.
 
 ## Tested on
 
-Ubuntu 24.04, Debian 13, Rocky Linux 10 and Fedora 45, with cosign 3.1.4. [examples/local](examples/local) was applied to each in a container on arm64, and CI does the same on amd64: it checks that the second plan has no changes, then runs `check.sh`, which makes a key pair on the host, signs a file with an empty signing config, verifies it, checks that a changed copy of the file is refused, and checks cosign didn't fetch Sigstore's trust root. Then it restarts the container, plans again with no changes, and runs the check again.
+Ubuntu 24.04, Debian 13, Rocky Linux 10 and Fedora 45, with cosign 3.1.6. [examples/local](examples/local) was applied to each in a container on arm64, and CI does the same on amd64: it checks that the second plan has no changes, then runs `check.sh`, which makes a key pair on the host, signs a file with an empty signing config, verifies it, checks that a changed copy of the file is refused, and checks cosign didn't fetch Sigstore's trust root. Then it restarts the container, plans again with no changes, and runs the check again.
 
 On an Ubuntu 24.04 droplet and a Rocky Linux 10 droplet with SELinux enforcing, both `s-1vcpu-1gb`, the circuit was applied and the same check passed. After a reboot the plan had no changes and the check passed again. Debian 13 and Fedora 45 ran in containers only.
 

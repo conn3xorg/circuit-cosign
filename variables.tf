@@ -35,12 +35,12 @@ variable "ssh_become" {
 
 variable "cosign_version" {
   type        = string
-  default     = "3.1.4"
+  default     = "3.1.6"
   description = "cosign release to install from GitHub, without the leading v. Change checksums with it."
 
   validation {
     condition     = can(regex("^[0-9]+\\.[0-9]+\\.[0-9]+$", var.cosign_version))
-    error_message = "cosign_version is a release number such as \"3.1.4\"."
+    error_message = "cosign_version is a release number such as \"3.1.6\"."
   }
 }
 
@@ -48,8 +48,8 @@ variable "checksums" {
   type        = map(string)
   description = "SHA-256 of the release binary for each architecture, from the release's cosign_checksums.txt. Change these with cosign_version."
   default = {
-    amd64 = "424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa"
-    arm64 = "ade83b7aac62e131cacfe96d958948b2150cc9efec46a570a2649b8e27dedad2"
+    amd64 = "318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"
+    arm64 = "bbb2ebc765f483cf9fac42da8763dddc2b55b350ee12ea0c44a520a6d6d52334"
   }
 
   validation {
