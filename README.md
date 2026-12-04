@@ -8,7 +8,7 @@ That's all it does. Which keys and identities you trust, and what gets verified 
 
 ```hcl
 module "cosign" {
-  source = "github.com/conn3xorg/circuit-cosign?ref=v0.1.0"
+  source = "github.com/conn3xorg/circuit-cosign?ref=v0.1.1"
 
   hosts                = { web = "203.0.113.10", build = "203.0.113.11" }
   ssh_private_key_file = "~/.ssh/id_ed25519"
