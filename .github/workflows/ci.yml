@@ -73,7 +73,7 @@ jobs:
           conn3x plan -detailed-exitcode
       - name: Sign a file with a local key, verify it, and check a changed copy fails
         working-directory: examples/local
-        run: &check sudo podman exec -i circuit-cosign sh -s 3.1.4 < check.sh
+        run: &check sudo podman exec -i circuit-cosign sh -s 3.1.6 < check.sh
       # Restarting the container boots systemd again, so this checks cosign
       # and its link are still there on a fresh boot.
       - name: Restart the host, then plan again with no changes
